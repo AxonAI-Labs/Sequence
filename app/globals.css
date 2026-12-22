@@ -1,0 +1,89 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Follows the system unless the visitor picked a theme, stored in a cookie and set on <html>. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+      @slot;
+    }
+  }
+}
+
+:root {
+  color-scheme: light dark;
+  --radius: 0.5rem;
+  --background: light-dark(oklch(1 0 0), oklch(0.17 0.004 275));
+  --foreground: light-dark(oklch(0.21 0.008 275), oklch(0.95 0.003 275));
+  --sidebar: light-dark(oklch(0.98 0.002 275), oklch(0.145 0.004 275));
+  --popover: light-dark(oklch(1 0 0), oklch(0.21 0.006 275));
+  --primary: light-dark(oklch(0.49 0.19 274), oklch(0.56 0.18 274));
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: light-dark(oklch(0.96 0.003 275), oklch(0.25 0.006 275));
+  --muted-foreground: light-dark(oklch(0.5 0.012 275), oklch(0.69 0.01 275));
+  --accent: light-dark(oklch(0.95 0.004 275), oklch(0.25 0.007 275));
+  --destructive: light-dark(oklch(0.55 0.21 27), oklch(0.7 0.17 23));
+  --border: light-dark(oklch(0.92 0.004 275), oklch(0.28 0.006 275));
+  --input: light-dark(oklch(0.87 0.006 275), oklch(0.36 0.008 275));
+  --ring: light-dark(oklch(0.6 0.16 274), oklch(0.62 0.16 274));
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-sidebar: var(--sidebar);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--secondary);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  button:not(:disabled),
+  [role="menuitem"],
+  [role="menuitemradio"] {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

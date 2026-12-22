@@ -1,0 +1,63 @@
+# Local development and test stack. Ports are offset from the Supabase defaults
+# so that it can run alongside other local projects.
+project_id = "neurobook-sequence"
+
+[api]
+port = 55421
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 55422
+shadow_port = 55420
+major_version = 17
+
+[db.seed]
+enabled = false
+
+[local_smtp]
+enabled = true
+port = 55424
+
+[studio]
+enabled = false
+
+[realtime]
+enabled = false
+
+[storage]
+enabled = false
+
+[edge_runtime]
+enabled = false
+
+[analytics]
+enabled = false
+
+[auth]
+site_url = "http://localhost:3000"
+additional_redirect_urls = []
+enable_signup = true
+minimum_password_length = 8
+
+# Raised for automated tests; production uses the limits set in the Supabase dashboard.
+[auth.rate_limit]
+email_sent = 1000
+sign_in_sign_ups = 1000
+token_verifications = 1000
+
+[auth.email]
+enabled = true
+enable_confirmations = true
+double_confirm_changes = true
+secure_password_change = true
+max_frequency = "1s"
+
+[auth.email.template.confirmation]
+subject = "Confirm your NeuroBook Sequence account"
+content_path = "./supabase/templates/confirmation.html"
+
+[auth.email.template.recovery]
+subject = "Reset your NeuroBook Sequence password"
+content_path = "./supabase/templates/recovery.html"
