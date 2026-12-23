@@ -146,3 +146,17 @@ test("tasks can be shown as cards, and the choice is remembered", async ({ page 
   await expect(page.getByRole("heading", { level: 1, name: "Layout" })).toBeVisible();
   expect(await top("Second")).toBeGreaterThan(await top("First"));
 });
+
+test("relative due dates move on at midnight while the page stays open", async ({ page }) => {
+  await page.clock.install({ time: new Date(2030, 2, 1, 23, 58) });
+  await logIn(page, await createAccount());
+  await createList(page, "Overnight");
+  await page.getByRole("button", { name: "Add", exact: true }).click();
+  await page.getByLabel("Title").fill("Water the plants");
+  await page.getByLabel("Due date").fill("2030-03-02");
+  await page.getByRole("button", { name: "Add task" }).click();
+  await expect(page.getByRole("button", { name: "Due Tomorrow" })).toBeVisible();
+
+  await page.clock.fastForward("03:00");
+  await expect(page.getByRole("button", { name: "Due Today" })).toBeVisible();
+});

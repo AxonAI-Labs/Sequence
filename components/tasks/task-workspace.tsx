@@ -31,10 +31,15 @@ type TaskWorkspaceProps = {
 const oneYear = 60 * 60 * 24 * 365;
 
 // The server cannot know the visitor's date, so relative labels appear once the page is live.
-// Returning to the tab re-reads the date, which keeps them right after midnight.
+// The date is checked every minute, and at once on returning to the tab because browsers slow
+// timers in the background. React re-renders only when it has actually changed.
 function subscribeToDate(onChange: () => void) {
+  const timer = setInterval(onChange, 60_000);
   document.addEventListener("visibilitychange", onChange);
-  return () => document.removeEventListener("visibilitychange", onChange);
+  return () => {
+    clearInterval(timer);
+    document.removeEventListener("visibilitychange", onChange);
+  };
 }
 const getToday = () => toDateString(new Date());
 const getServerToday = () => null;
