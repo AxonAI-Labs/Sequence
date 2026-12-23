@@ -132,13 +132,14 @@ cp .env.demo.example .env.demo.local   # then fill in the values
 pnpm seed:demo
 ```
 
-This creates the account if it does not exist and replaces its lists with the sample data. It can be run again at any time. It needs the project's secret key, so run it from a trusted machine; `.env.demo.local` is ignored by Git. Share the credentials privately.
+This creates the account if it does not exist, restores its password and replaces its lists with the sample data. Due dates are set relative to the day it runs, so run it again shortly before a demonstration. It needs the project's secret key, so run it from a trusted machine; `.env.demo.local` is ignored by Git. Share the credentials privately.
 
 ## Security
 
 - Row-Level Security is enabled on both tables, with separate policies for reading, creating, updating and deleting. Users reach only their own lists and the items inside them, and cannot transfer either to another account. Anonymous requests have no table access.
 - Every Server Action verifies the user and validates its input with Zod. Identifiers from the browser are treated as untrusted.
 - Passwords and sessions are managed by Supabase Auth. Session cookies are `HttpOnly`, `SameSite=Lax` and, in production, `Secure`.
+- A password can be changed only from an emailed reset link, so visitors sharing the demonstration account cannot lock each other out.
 - Emailed links redirect only to fixed paths within the application.
 - Registration and password reset respond the same way whether or not an account exists.
 - Database errors are replaced with plain messages before they reach the user.

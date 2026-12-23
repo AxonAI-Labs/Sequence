@@ -4,7 +4,7 @@ import type { AuthError } from "@supabase/supabase-js";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { createClient, requireUser } from "@/lib/supabase/server";
+import { createClient, requireEmailLinkUser } from "@/lib/supabase/server";
 import {
   forgotPasswordSchema,
   loginSchema,
@@ -64,7 +64,7 @@ export async function requestPasswordReset(
 }
 
 export async function updatePassword(_state: AuthState, formData: FormData): Promise<AuthState> {
-  const { supabase } = await requireUser();
+  const { supabase } = await requireEmailLinkUser();
   const form = parseForm(updatePasswordSchema, formData);
   if (!form.success) return form.state;
 

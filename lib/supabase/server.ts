@@ -31,5 +31,18 @@ export async function requireUser() {
   const { data } = await supabase.auth.getClaims();
   if (!data) redirect("/login");
 
-  return { supabase, email: data.claims.email ?? "" };
+  const usedEmailLink = data.claims.amr?.some(
+    (entry) => typeof entry !== "string" && entry.method === "otp",
+  );
+  return { supabase, email: data.claims.email ?? "", usedEmailLink };
+}
+
+/**
+ * Like requireUser, but only for sessions opened from an emailed link. Knowing the password of a
+ * shared account, such as the demonstration one, is therefore not enough to change it.
+ */
+export async function requireEmailLinkUser() {
+  const user = await requireUser();
+  if (!user.usedEmailLink) redirect("/");
+  return user;
 }

@@ -38,6 +38,13 @@ test("an expired session returns the user to the login page", async ({ page, con
   await expect(page).toHaveURL("/login");
 });
 
+test("knowing the password is not enough to change it", async ({ page }) => {
+  await logIn(page, await createAccount());
+  await page.goto("/update-password");
+  await expect(page).toHaveURL("/");
+  await expect(page.getByLabel("New password")).toHaveCount(0);
+});
+
 test("a forgotten password can be reset by email", async ({ page }) => {
   const email = await createAccount();
   await page.goto("/forgot-password");

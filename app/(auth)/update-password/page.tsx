@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { AuthForm } from "@/components/auth/auth-form";
 import { updatePassword } from "@/lib/actions/auth";
-import { requireUser } from "@/lib/supabase/server";
+import { requireEmailLinkUser } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Choose a new password" };
 
 export default async function UpdatePasswordPage() {
-  const { email } = await requireUser();
+  const { email } = await requireEmailLinkUser();
 
   return (
     <AuthForm
