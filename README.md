@@ -4,7 +4,7 @@ Organise your tasks. Simplify your workflow.
 
 NeuroBook Sequence is a minimalist task manager by Axon AI Labs. Each user keeps private lists of tasks that are available on any device.
 
-**Live application:** not yet deployed.
+**Live application:** https://sequence-woad.vercel.app
 
 ## Features
 
